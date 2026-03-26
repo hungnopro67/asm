@@ -1,0 +1,46 @@
+/* login.css */
+body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+}
+.login-card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    overflow: hidden;
+}
+.login-header {
+    background-color: #ffffff;
+    padding: 30px;
+    text-align: center;
+}
+.login-header h2 {
+    font-weight: 700;
+    color: #1e3c72;
+    margin-bottom: 0;
+}
+.btn-login {
+    background: #1e3c72;
+    color: white;
+    font-weight: bold;
+    border-radius: 30px;
+    padding: 12px;
+    transition: 0.3s;
+}
+.btn-login:hover {
+    background: #2a5298;
+    color: white;
+    transform: translateY(-2px);
+}
+.form-control {
+    border-radius: 10px;
+    padding: 12px;
+}
+.register-link {
+    color: #1e3c72;
+    text-decoration: none;
+    font-weight: bold;
+}

@@ -1,0 +1,45 @@
+/* Custom Styles cho WatchShop */
+.product-card { 
+    transition: 0.3s; 
+    border: none; 
+    border-radius: 15px; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05); 
+}
+.product-card:hover { 
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
+}
+.img-container { 
+    background-color: #f8f9fa; 
+    padding: 25px; 
+    border-radius: 15px 15px 0 0; 
+    text-align: center; 
+}
+.product-img { 
+    height: 200px; 
+    width: 100%; 
+    object-fit: contain; 
+}
+.price-text {
+    color: #d9534f;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.navbar-brand {
+    letter-spacing: 1px;
+}
+.nav-link {
+    font-weight: 500;
+    transition: 0.2s;
+}
+.nav-link:hover {
+    color: #ffc107 !important; /* Màu vàng khi hover */
+}
+.dropdown-menu {
+    border-radius: 10px;
+}
+.dropdown-item:hover {
+    background-color: #f8f9fa;
+    color: #000;
+}

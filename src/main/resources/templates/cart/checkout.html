@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thanh toán - WatchShop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background-color: #f5f5fa; }
+        .card { border: none; border-radius: 15px; transition: 0.3s; }
+        .qr-area { display: none; border: 2px dashed #0d6efd; border-radius: 15px; background: #fff; }
+        .payment-box { cursor: pointer; border: 2px solid #eee; border-radius: 12px; padding: 15px; transition: 0.3s; }
+        .payment-box:hover { border-color: #ffc107; }
+        input[type="radio"]:checked + label .payment-box { border-color: #0d6efd; background-color: #f0f7ff; }
+    </style>
+</head>
+<body>
+    <div th:replace="~{layout/header :: header}"></div>
+
+    <main class="container mt-4 mb-5">
+        <form th:action="@{/checkout}" method="post">
+            <div class="row g-4">
+                
+                <div class="col-lg-8">
+                    <div class="card shadow-sm p-4 mb-4">
+                        <h4 class="fw-bold mb-4 text-dark"><i class="fas fa-map-marker-alt text-danger me-2"></i>Địa chỉ nhận hàng</h4>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Người nhận</label>
+                                <input type="text" name="fullname" class="form-control rounded-pill" placeholder="Tên của Hưng..." required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Điện thoại</label>
+                                <input type="tel" name="phone" class="form-control rounded-pill" placeholder="09xx..." required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold">Địa chỉ chi tiết tại Đà Nẵng</label>
+                                <textarea name="address" class="form-control rounded-3" rows="2" placeholder="Số nhà, tên đường..." required></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card shadow-sm p-4">
+                        <h4 class="fw-bold mb-4 text-dark"><i class="fas fa-credit-card text-primary me-2"></i>Phương thức thanh toán</h4>
+                        
+                        <div class="mb-3">
+                            <input class="d-none" type="radio" name="paymentMethod" id="cod" value="COD" checked onclick="toggleQR(false)">
+                            <label class="w-100" for="cod">
+                                <div class="payment-box d-flex align-items-center">
+                                    <i class="fas fa-money-bill-wave fs-3 text-success me-3"></i>
+                                    <div>
+                                        <div class="fw-bold">Thanh toán tiền mặt</div>
+                                        <small class="text-muted">Nhận hàng rồi mới trả tiền (COD)</small>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="mb-3">
+                            <input class="d-none" type="radio" name="paymentMethod" id="qr" value="QR" onclick="toggleQR(true)">
+                            <label class="w-100" for="qr">
+                                <div class="payment-box d-flex align-items-center">
+                                    <i class="fas fa-university fs-3 text-primary me-3"></i>
+                                    <div>
+                                        <div class="fw-bold">Chuyển khoản Ngân hàng (VietQR)</div>
+                                        <small class="text-muted">Quét mã QR cực nhanh, an toàn</small>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div id="qr-display" class="qr-area p-4 mt-3 text-center">
+                            <p class="fw-bold text-primary mb-3">Mã QR Thanh toán của Hưng</p>
+                            <img th:with="total=${cart.amount + 30000}" 
+     th:src="@{|https://img.vietqr.io/image/MB-1234567890-compact.png?amount=${total}&addInfo=WatchShop%20Hung%20thanh%20toan&accountName=NGUYEN%20VAN%20HUNG|}" 
+     style="max-width: 220px;" class="rounded shadow shadow-sm mb-3">
+                            <div class="small">
+                                <p class="mb-1">Số TK: <b>1234567890 (mb Bank)</b></p>
+                                <p class="mb-0 text-danger">Nội dung: <b>WatchShop Hung thanh toan</b></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="card shadow-sm p-4 sticky-top" style="top: 90px;">
+                        <h5 class="fw-bold mb-4">Tổng kết đơn hàng</h5>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Tiền hàng:</span>
+                            <span th:text="${#numbers.formatDecimal(cart.amount, 0, 'COMMA', 0, 'POINT')} + ' đ'"></span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Phí vận chuyển:</span>
+                            <span>30,000 đ</span>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between fs-4 mb-4">
+                            <span class="fw-bold">Tổng cộng:</span>
+                            <span class="text-danger fw-bold" th:text="${#numbers.formatDecimal(cart.amount + 30000, 0, 'COMMA', 0, 'POINT')} + ' đ'"></span>
+                        </div>
+                        <button type="submit" class="btn btn-danger w-100 py-3 rounded-pill fw-bold fs-5 shadow">
+                            XÁC NHẬN ĐẶT HÀNG
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </main>
+
+    <script>
+        function toggleQR(status) {
+            document.getElementById('qr-display').style.display = status ? 'block' : 'none';
+        }
+    </script>
+</body>
+</html>
